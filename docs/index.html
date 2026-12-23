@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devbox — Portable Offline Dev &amp; Security Toolkit</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #181f2e;
+      --border: #252f45;
+      --text: #e6edf7;
+      --muted: #8b98b2;
+      --accent: #5eead4;
+      --accent-2: #818cf8;
+      --sec: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin: 0; max-width: 72ch; }
+    .cmd-box {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .cmd-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .cmd-label { font-size: 0.82rem; color: var(--muted); font-family: var(--mono); }
+    .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    button {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #071316;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      background: #070a0f;
+      border: 1px solid #1c2436;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: #c7f9ee;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+    .section-head h2 { margin: 0; font-size: 1.15rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.dev { color: var(--accent); border-color: rgba(94,234,212,0.35); }
+    .tag.sec { color: var(--sec); border-color: rgba(251,113,133,0.35); }
+    .bundle {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .bundle:hover { background: var(--surface-2); border-color: var(--border); }
+    .bundle input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .bundle-title { font-weight: 600; font-size: 0.94rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .bundle-id { font-family: var(--mono); font-size: 0.76rem; color: var(--accent-2); }
+    .bundle-size { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-left: auto; }
+    .bundle-desc { font-size: 0.83rem; color: var(--muted); margin-top: 0.2rem; }
+    .meta-footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Portable Offline Toolkit · Linux x86_64 &amp; macOS (arm64 / x86_64)</div>
+      <h1>devbox</h1>
+      <p class="subtitle">
+        Single-command <code>wget</code> bootstrapper hosted on GitHub Pages + Releases.
+        Installs everything locally into <code>~/.local/devbox</code> with zero <code>sudo</code>,
+        SHA-256 verification, and zero dotfile edits.
+      </p>
+
+      <div class="cmd-box">
+        <div class="cmd-header">
+          <span class="cmd-label">Generated wget one-liner</span>
+          <div class="btn-row">
+            <button type="button" onclick="selectPreset('dev')">1. Dev only</button>
+            <button type="button" onclick="selectPreset('sec')">2. Sec core</button>
+            <button type="button" onclick="selectPreset('both')">Dev + Sec</button>
+            <button type="button" class="primary" id="copyBtn" onclick="copyCmd()">Copy command</button>
+          </div>
+        </div>
+        <pre id="cmdOutput">Loading manifest...</pre>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="section-card">
+        <div class="section-head">
+          <h2>1. Development</h2>
+          <span class="tag dev">--dev</span>
+        </div>
+        <div id="devList"></div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>2. Security</h2>
+          <span class="tag sec">--sec</span>
+        </div>
+        <div id="secList"></div>
+      </section>
+    </div>
+
+    <footer class="meta-footer">
+      <span id="metaInfo">Manifest: ./manifest.json</span>
+      <span>
+        <a href="./install.sh">install.sh</a> ·
+        <a href="./manifest.json">manifest.json</a> ·
+        <a href="./SHA256SUMS">SHA256SUMS</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    let manifestData = null;
+    const selected = new Set(["dev-cli", "dev-python", "dev-nvim-config", "sec-go", "sec-cli"]);
+
+    function pagesBaseUrl() {
+      if (window.location.protocol.startsWith("http")) {
+        return window.location.href.replace(/\/(?:index\.html)?(?:\?.*)?(?:#.*)?$/, "");
+      }
+      const repo = (manifestData && manifestData.repo) || "YOUR_USERNAME/devbox";
+      const [owner, name] = repo.split("/");
+      return `https://${owner}.github.io/${name}`;
+    }
+
+    function updateCommand() {
+      const base = pagesBaseUrl();
+      const flags = [...selected].map(id => `--${id}`).join(" ");
+      const cmd = `wget -qO- "${base}/install.sh" | bash -s -- --pages-url "${base}" ${flags || "--dev"}`;
+      document.getElementById("cmdOutput").textContent = cmd;
+    }
+
+    function renderBundles() {
+      const devList = document.getElementById("devList");
+      const secList = document.getElementById("secList");
+      devList.innerHTML = "";
+      secList.innerHTML = "";
+
+      for (const [id, b] of Object.entries(manifestData.bundles)) {
+        const assets = Object.values(b.assets || {});
+        const sizeLabel = assets.length ? assets[0].size_human : `~${b.approx_size_mb}`;
+        const label = document.createElement("label");
+        label.className = "bundle";
+        label.innerHTML = `
+          <input type="checkbox" ${selected.has(id) ? "checked" : ""} />
+          <div style="flex:1">
+            <div class="bundle-title">
+              <span>${b.title}</span>
+              <span class="bundle-id">--${id}</span>
+              <span class="bundle-size">${sizeLabel}</span>
+            </div>
+            <div class="bundle-desc">${b.description}</div>
+          </div>
+        `;
+        label.querySelector("input").addEventListener("change", (e) => {
+          if (e.target.checked) selected.add(id);
+          else selected.delete(id);
+          updateCommand();
+        });
+        (b.subdivision === "development" ? devList : secList).appendChild(label);
+      }
+      updateCommand();
+    }
+
+    function selectPreset(preset) {
+      selected.clear();
+      if (preset === "dev" || preset === "both") {
+        manifestData.subdivisions.development.bundles.forEach(id => selected.add(id));
+      }
+      if (preset === "sec" || preset === "both") {
+        ["sec-go", "sec-cli"].forEach(id => selected.add(id));
+      }
+      renderBundles();
+    }
+
+    function copyCmd() {
+      const text = document.getElementById("cmdOutput").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy command"; }, 1500);
+      });
+    }
+
+    fetch("./manifest.json")
+      .then(r => r.json())
+      .then(data => {
+        manifestData = data;
+        document.getElementById("metaInfo").textContent =
+          `Repo: ${data.repo} · Release: ${data.release_tag} · Updated: ${(data.generated_at || "").slice(0, 10)}`;
+        renderBundles();
+      })
+      .catch(() => {
+        document.getElementById("cmdOutput").textContent =
+          'wget -qO- "https://<user>.github.io/<repo>/install.sh" | bash -s -- --dev --sec';
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+name: Build & Publish devbox Releases
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      bundles:
+        description: "Bundles to build (all, dev, sec, or comma-separated IDs)"
+        required: true
+        default: "dev-cli,dev-python,dev-rust,dev-cpp,dev-nvim-config,sec-go,sec-cli,sec-seclists,sec-burp"
+
+permissions:
+  contents: write
+
+jobs:
+  build-os-independent:
+    name: Build OS-independent bundles (any)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build OS-independent bundles
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+          BUNDLES: ${{ inputs.bundles || 'all' }}
+        run: |
+          python3 builder/build.py \
+            --bundles "$BUNDLES" \
+            --targets any \
+            --repo "${{ github.repository }}" \
+            --release-tag "$TAG" \
+            --output-dir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundles-any
+          path: dist/*.tar.gz
+          if-no-files-found: ignore
+
+  build-per-platform:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x86_64
+            runner: ubuntu-latest
+          - target: darwin-arm64
+            runner: macos-14
+          - target: darwin-x86_64
+            runner: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build ${{ matrix.target }} bundles
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+          BUNDLES: ${{ inputs.bundles || 'all' }}
+        run: |
+          python3 builder/build.py \
+            --bundles "$BUNDLES" \
+            --targets "${{ matrix.target }}" \
+            --repo "${{ github.repository }}" \
+            --release-tag "$TAG" \
+            --output-dir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundles-${{ matrix.target }}
+          path: dist/*.tar.gz
+          if-no-files-found: ignore
+
+  publish-release:
+    name: Publish GitHub Release & Update Pages Manifest
+    needs: [build-os-independent, build-per-platform]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-dist
+          merge-multiple: true
+      - name: Generate unified docs/manifest.json & docs/SHA256SUMS
+        env:
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "builder")
+          from catalog import BUNDLES, SUBDIVISIONS
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ["TAG"]
+          dist = Path("all-dist")
+          docs = Path("docs")
+          docs.mkdir(exist_ok=True)
+
+          assets_by_bundle = {}
+          sha_lines = []
+
+          for f in sorted(dist.glob("devbox-*.tar.gz")):
+              m = re.match(r"^devbox-(.+)-(linux-x86_64|darwin-arm64|darwin-x86_64|any)\.tar\.gz$", f.name)
+              if not m:
+                  continue
+              bid, target = m.group(1), m.group(2)
+              if bid not in BUNDLES:
+                  continue
+              h = hashlib.sha256(f.read_bytes()).hexdigest()
+              sz = f.stat().st_size
+              val = float(sz)
+              for u in ("B", "KB", "MB", "GB"):
+                  if val < 1024.0 or u == "GB":
+                      sz_h = f"{val:.2f} {u}" if u != "B" else f"{int(val)} B"
+                      break
+                  val /= 1024.0
+              url = f"https://github.com/{repo}/releases/download/{tag}/{f.name}"
+              assets_by_bundle.setdefault(bid, {})[target] = {
+                  "filename": f.name,
+                  "url": url,
+                  "hosted_on": "releases",
+                  "size_bytes": sz,
+                  "size_human": sz_h,
+                  "sha256": h,
+              }
+              sha_lines.append(f"{h}  {f.name}")
+
+          manifest = {
+              "schema_version": 1,
+              "repo": repo,
+              "release_tag": tag,
+              "generated_at": datetime.now(timezone.utc).isoformat(),
+              "subdivisions": {
+                  "development": {
+                      "title": "1. Development",
+                      "flag": "--dev",
+                      "bundles": SUBDIVISIONS["development"],
+                  },
+                  "security": {
+                      "title": "2. Security",
+                      "flag": "--sec",
+                      "bundles": SUBDIVISIONS["security"],
+                  },
+              },
+              "bundles": {},
+          }
+          for bid, spec in BUNDLES.items():
+              manifest["bundles"][bid] = {
+                  "id": spec.id,
+                  "subdivision": spec.subdivision,
+                  "title": spec.title,
+                  "description": spec.description,
+                  "os_independent": spec.os_independent,
+                  "default_in_subdivision": spec.default_in_subdivision,
+                  "approx_size_mb": spec.approx_size_mb,
+                  "post_install_note": spec.post_install_note,
+                  "tool_list": [t.name for t in spec.tools],
+                  "assets": assets_by_bundle.get(bid, {}),
+              }
+
+          (docs / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          (docs / "SHA256SUMS").write_text("\n".join(sorted(sha_lines)) + "\n")
+          PY
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" all-dist/*.tar.gz docs/SHA256SUMS --clobber
+          else
+            gh release create "$TAG" all-dist/*.tar.gz docs/SHA256SUMS \
+              --title "devbox $TAG" \
+              --notes "Portable offline Development & Security bundles (Linux x86_64 + macOS arm64/x86_64)."
+          fi
+      - name: Commit updated manifest.json & SHA256SUMS to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/manifest.json docs/SHA256SUMS
+          git diff --cached --quiet || git commit -m "chore(release): update manifest & checksums for ${{ inputs.release_tag || github.ref_name }}"
+          git push origin main

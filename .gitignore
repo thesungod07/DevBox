@@ -1,0 +1,6 @@
+# Build outputs (uploaded to GitHub Releases, never committed to git)
+dist/
+.build-cache/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "repo": "YOUR_USERNAME/devbox",
+  "release_tag": "v1.0.0",
+  "generated_at": "2026-12-23T06:12:03.385570+00:00",
+  "subdivisions": {
+    "development": {
+      "title": "1. Development",
+      "flag": "--dev",
+      "description": "Editor, shell, modern CLI, Python/uv, Rust, C/C++ build tools, and Neovim config",
+      "bundles": [
+        "dev-cli",
+        "dev-python",
+        "dev-rust",
+        "dev-cpp",
+        "dev-nvim-config"
+      ]
+    },
+    "security": {
+      "title": "2. Security",
+      "flag": "--sec",
+      "description": "Go toolchain, network & pentest CLIs, SecLists, Burp Suite, and Metasploit",
+      "bundles": [
+        "sec-go",
+        "sec-cli",
+        "sec-seclists",
+        "sec-burp",
+        "sec-metasploit"
+      ]
+    }
+  },
+  "bundles": {
+    "dev-cli": {
+      "id": "dev-cli",
+      "subdivision": "development",
+      "title": "Dev Core CLI, Editor & Shell",
+      "description": "neovim, oh-my-zsh, tmux, gh, lazygit, rg, fd, fzf, zoxide, bat, eza, lsd, jq, yq, pandoc, btop, btm, duf, bore, gum, fastfetch, 7zz, docker CLI",
+      "os_independent": false,
+      "default_in_subdivision": true,
+      "approx_size_mb": "95 MB",
+      "post_install_note": "Host-native core utilities (git, zsh, curl, wget, rsync, tree, htop, sqlite3, mysql, psql) use your OS defaults if present.",
+      "tool_list": [
+        "neovim",
+        "oh-my-zsh",
+        "gh",
+        "lazygit",
+        "ripgrep",
+        "fd",
+        "fzf",
+        "zoxide",
+        "bat",
+        "eza",
+        "lsd",
+        "jq",
+        "yq",
+        "pandoc",
+        "bottom",
+        "btop",
+        "duf",
+        "bore",
+        "gum",
+        "fastfetch",
+        "7zz",
+        "tmux",
+        "docker-cli"
+      ],
+      "assets": {}
+    },
+    "dev-python": {
+      "id": "dev-python",
+      "subdivision": "development",
+      "title": "Python 3 + uv + pipx + glances",
+      "description": "Relocatable standalone CPython, Astral uv, and offline wheelhouse for pipx & glances",
+      "os_independent": false,
+      "default_in_subdivision": true,
+      "approx_size_mb": "55 MB",
+      "post_install_note": "",
+      "tool_list": [
+        "uv",
+        "python",
+        "pipx",
+        "glances"
+      ],
+      "assets": {}
+    },
+    "dev-rust": {
+      "id": "dev-rust",
+      "subdivision": "development",
+      "title": "Rust Toolchain (rustc + cargo)",
+      "description": "Official offline standalone Rust toolchain (rustc, cargo, rustfmt, clippy)",
+      "os_independent": false,
+      "default_in_subdivision": true,
+      "approx_size_mb": "220 MB",
+      "post_install_note": "",
+      "tool_list": [
+        "rust"
+      ],
+      "assets": {}
+    },
+    "dev-cpp": {
+      "id": "dev-cpp",
+      "subdivision": "development",
+      "title": "C/C++ Build Toolchain",
+      "description": "cmake, ninja, meson, LLVM/clang (uses host system C libraries/glibc)",
+      "os_independent": false,
+      "default_in_subdivision": true,
+      "approx_size_mb": "380 MB",
+      "post_install_note": "Uses host C libraries (glibc on Linux, Apple SDK on macOS). Also keep host gcc/gdb/make where available.",
+      "tool_list": [
+        "cmake",
+        "ninja",
+        "meson",
+        "llvm-clang"
+      ],
+      "assets": {}
+    },
+    "dev-nvim-config": {
+      "id": "dev-nvim-config",
+      "subdivision": "development",
+      "title": "Neovim Config (LazyVim)",
+      "description": "Your active ~/.config/nvim Lua configuration only (no plugins, no dotfiles)",
+      "os_independent": true,
+      "default_in_subdivision": true,
+      "approx_size_mb": "0.02 MB",
+      "post_install_note": "Backs up any existing ~/.config/nvim before installing.",
+      "tool_list": [
+        "nvim-config"
+      ],
+      "assets": {
+        "any": {
+          "filename": "devbox-dev-nvim-config-any.tar.gz",
+          "url": "bundles/devbox-dev-nvim-config-any.tar.gz",
+          "hosted_on": "pages",
+          "size_bytes": 9339,
+          "size_human": "9.12 KB",
+          "sha256": "fbb59f98546bbc2f3287e7ebadc67668b72bdb9328dffb1510a6ccc745a5157d",
+          "tools_included": [
+            "nvim-config"
+          ]
+        }
+      }
+    },
+    "sec-go": {
+      "id": "sec-go",
+      "subdivision": "security",
+      "title": "Go Toolchain (Security)",
+      "description": "Relocatable Go toolchain (go, gofmt) for compiling & running security tooling",
+      "os_independent": false,
+      "default_in_subdivision": true,
+      "approx_size_mb": "75 MB",
+      "post_install_note": "",
+      "tool_list": [
+        "go"
+      ],
+      "assets": {}
+    },
+    "sec-cli": {
+      "id": "sec-cli",
+      "subdivision": "security",
+      "title": "Core Network & Pentest CLIs",
+      "description": "gobuster, sqlmap, nikto, penelope, htb-terminal + portable nmap, socat, nc, hydra, john",
+      "os_independent": false,
+      "default_in_subdivision": true,
+      "approx_size_mb": "45 MB",
+      "post_install_note": "Raw packet capture (nmap -sS / wireshark) still requires host privileges (sudo or CAP_NET_RAW).",
+      "tool_list": [
+        "gobuster",
+        "sqlmap",
+        "nikto",
+        "penelope",
+        "htb-terminal",
+        "nmap-static"
+      ],
+      "assets": {}
+    },
+    "sec-seclists": {
+      "id": "sec-seclists",
+      "subdivision": "security",
+      "title": "SecLists Wordlists",
+      "description": "Full danielmiessler/SecLists wordlist repository (exports $SECLISTS)",
+      "os_independent": true,
+      "default_in_subdivision": false,
+      "approx_size_mb": "520 MB",
+      "post_install_note": "",
+      "tool_list": [
+        "seclists"
+      ],
+      "assets": {}
+    },
+    "sec-burp": {
+      "id": "sec-burp",
+      "subdivision": "security",
+      "title": "Burp Suite Community",
+      "description": "Burp Suite Community Edition JAR + launcher shim",
+      "os_independent": true,
+      "default_in_subdivision": false,
+      "approx_size_mb": "260 MB",
+      "post_install_note": "",
+      "tool_list": [
+        "burpsuite-community"
+      ],
+      "assets": {}
+    },
+    "sec-metasploit": {
+      "id": "sec-metasploit",
+      "subdivision": "security",
+      "title": "Metasploit Framework",
+      "description": "Metasploit Framework offline bundle (msfconsole, msfvenom)",
+      "os_independent": false,
+      "default_in_subdivision": false,
+      "approx_size_mb": "210 MB",
+      "post_install_note": "",
+      "tool_list": [
+        "metasploit-framework"
+      ],
+      "assets": {}
+    }
+  }
+}
