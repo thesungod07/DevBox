@@ -16,9 +16,9 @@
 set -euo pipefail
 
 DEVBOX_HOME="${DEVBOX_HOME:-$HOME/.local/devbox}"
-DEVBOX_REPO="${DEVBOX_REPO:-}"
+DEVBOX_REPO="${DEVBOX_REPO:-thesungod07/DevBox}"
 DEVBOX_RELEASE_TAG="${DEVBOX_RELEASE_TAG:-v1.0.0}"
-DEVBOX_PAGES_URL="${DEVBOX_PAGES_URL:-}"
+DEVBOX_PAGES_URL="${DEVBOX_PAGES_URL:-https://thesungod07.github.io/DevBox}"
 LOCAL_DIR=""
 VERIFY_SHA=1
 ACTION="install"

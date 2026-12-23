@@ -207,19 +207,34 @@
     let manifestData = null;
     const selected = new Set(["dev-cli", "dev-python", "dev-nvim-config", "sec-go", "sec-cli"]);
 
-    function pagesBaseUrl() {
+    function pagesHostPath() {
       if (window.location.protocol.startsWith("http")) {
-        return window.location.href.replace(/\/(?:index\.html)?(?:\?.*)?(?:#.*)?$/, "");
+        return window.location.href
+          .replace(/^https?:\/\//, "")
+          .replace(/\/(?:index\.html)?(?:\?.*)?(?:#.*)?$/, "");
       }
-      const repo = (manifestData && manifestData.repo) || "YOUR_USERNAME/devbox";
+      const repo = (manifestData && manifestData.repo) || "thesungod07/DevBox";
       const [owner, name] = repo.split("/");
-      return `https://${owner}.github.io/${name}`;
+      return `${owner}.github.io/${name}`;
     }
 
     function updateCommand() {
-      const base = pagesBaseUrl();
-      const flags = [...selected].map(id => `--${id}`).join(" ");
-      const cmd = `wget -qO- "${base}/install.sh" | bash -s -- --pages-url "${base}" ${flags || "--dev"}`;
+      const host = pagesHostPath();
+      const devAll = manifestData ? manifestData.subdivisions.development.bundles : [];
+      const secCore = ["sec-go", "sec-cli"];
+      const sameSet = (a, b) => a.size === b.length && b.every(x => a.has(x));
+
+      let cmd;
+      if (sameSet(selected, devAll)) {
+        cmd = `wget -qO- ${host}/dev | bash`;
+      } else if (sameSet(selected, secCore)) {
+        cmd = `wget -qO- ${host}/sec | bash`;
+      } else if (sameSet(selected, [...devAll, ...secCore])) {
+        cmd = `wget -qO- ${host}/all | bash`;
+      } else {
+        const flags = [...selected].map(id => `--${id}`).join(" ");
+        cmd = `wget -qO- ${host}/i | bash -s -- ${flags || "--dev"}`;
+      }
       document.getElementById("cmdOutput").textContent = cmd;
     }
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "repo": "YOUR_USERNAME/devbox",
+  "repo": "thesungod07/DevBox",
   "release_tag": "v1.0.0",
-  "generated_at": "2026-12-23T06:12:03.385570+00:00",
+  "generated_at": "2026-12-23T06:19:12.811269+00:00",
   "subdivisions": {
     "development": {
       "title": "1. Development",
@@ -131,9 +131,9 @@
           "filename": "devbox-dev-nvim-config-any.tar.gz",
           "url": "bundles/devbox-dev-nvim-config-any.tar.gz",
           "hosted_on": "pages",
-          "size_bytes": 9339,
+          "size_bytes": 9335,
           "size_human": "9.12 KB",
-          "sha256": "fbb59f98546bbc2f3287e7ebadc67668b72bdb9328dffb1510a6ccc745a5157d",
+          "sha256": "dd9aa86deaaee63f9b1953fd76bbc69a9d61b1d91dbe2ae4ed706c83d4ace84e",
           "tools_included": [
             "nvim-config"
           ]

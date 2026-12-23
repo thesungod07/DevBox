@@ -211,14 +211,31 @@ def package_local_host_fallback(tool: ToolSpec, stage_dir: Path) -> Optional[dic
     return None
 
 
-def package_python_wheel(tool: ToolSpec, stage_dir: Path, from_local: bool) -> Optional[dict]:
+def package_python_wheel(tool: ToolSpec, target: str, stage_dir: Path, from_local: bool) -> Optional[dict]:
     if from_local:
         print(f"    [skip-local] {tool.name} (offline wheel download requires internet or CI)")
         return None
     wheels_dir = stage_dir / "wheels" / tool.name
     wheels_dir.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, "-m", "pip", "download", "--dest", str(wheels_dir), tool.name]
+    cmd = [sys.executable, "-m", "pip", "download", "--dest", str(wheels_dir)]
+    platform_map = {
+        "linux-x86_64": ["manylinux2014_x86_64", "linux_x86_64"],
+        "darwin-arm64": ["macosx_11_0_arm64", "macosx_12_0_arm64", "macosx_14_0_arm64"],
+        "darwin-x86_64": ["macosx_10_15_x86_64", "macosx_11_0_x86_64"],
+    }
+    if target in platform_map:
+        cmd.extend(["--only-binary=:all:", "--python-version", "3.13"])
+        for plat in platform_map[target]:
+            cmd.extend(["--platform", plat])
+    cmd.append(tool.name)
     res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 and target in platform_map:
+        # Fallback to plain sdist/wheel download if strict binary wheel is unavailable
+        res = subprocess.run(
+            [sys.executable, "-m", "pip", "download", "--dest", str(wheels_dir), tool.name],
+            capture_output=True,
+            text=True,
+        )
     if res.returncode != 0:
         print(f"    [warn] pip download failed for {tool.name}: {res.stderr.strip()[:200]}")
         return None
@@ -231,7 +248,7 @@ def stage_tool(tool: ToolSpec, target: str, stage_dir: Path, from_local: bool) -
         return package_local_copy(tool, stage_dir)
 
     if tool.source_type == "python_wheel":
-        return package_python_wheel(tool, stage_dir, from_local)
+        return package_python_wheel(tool, target, stage_dir, from_local)
 
     if from_local:
         if tool.local_paths:

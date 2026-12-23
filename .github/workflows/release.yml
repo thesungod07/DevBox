@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build-os-independent:
@@ -47,17 +49,11 @@ jobs:
 
   build-per-platform:
     name: Build ${{ matrix.target }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: linux-x86_64
-            runner: ubuntu-latest
-          - target: darwin-arm64
-            runner: macos-14
-          - target: darwin-x86_64
-            runner: macos-13
+        target: [linux-x86_64, darwin-arm64, darwin-x86_64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -98,10 +94,9 @@ jobs:
           TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, re
+          import hashlib, json, os, re, sys
           from datetime import datetime, timezone
           from pathlib import Path
-          import sys
           sys.path.insert(0, "builder")
           from catalog import BUNDLES, SUBDIVISIONS
 
@@ -195,3 +190,21 @@ jobs:
           git add docs/manifest.json docs/SHA256SUMS
           git diff --cached --quiet || git commit -m "chore(release): update manifest & checksums for ${{ inputs.release_tag || github.ref_name }}"
           git push origin main
+
+  deploy-pages:
+    name: Deploy Updated GitHub Pages
+    needs: [publish-release]
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

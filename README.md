@@ -12,14 +12,18 @@ Portable, self-contained **Development** and **Security** toolkits hosted entire
 ## Quick Start (On Any New Device)
 
 ```bash
-# Development + Security core
-wget -qO- "https://<your-username>.github.io/<repo>/install.sh" | bash -s -- --pages-url "https://<your-username>.github.io/<repo>" --dev --sec
+# Everything (1. Development + 2. Security core)
+wget -qO- thesungod07.github.io/DevBox/all | bash
 
-# Or download once and inspect / pick selectively
-wget "https://<your-username>.github.io/<repo>/install.sh"
-chmod +x install.sh
-./install.sh --list
-./install.sh --pages-url "https://<your-username>.github.io/<repo>" --dev-cli --dev-nvim-config --sec-go --sec-cli
+# 1. Development only
+wget -qO- thesungod07.github.io/DevBox/dev | bash
+
+# 2. Security core only
+wget -qO- thesungod07.github.io/DevBox/sec | bash
+
+# Interactive menu or custom flags
+wget -qO- thesungod07.github.io/DevBox/i | bash
+wget -qO- thesungod07.github.io/DevBox/i | bash -s -- --dev-cli --dev-nvim-config --sec-go
 
 # Activate in your current shell (dotfiles untouched)
 source "$HOME/.local/devbox/env.sh"

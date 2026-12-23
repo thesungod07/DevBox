@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+URL="https://thesungod07.github.io/DevBox/install.sh"
+if command -v wget >/dev/null 2>&1; then
+  wget -qO- "$URL" | bash -s -- --dev "$@"
+else
+  curl -fsSL "$URL" | bash -s -- --dev "$@"
+fi
