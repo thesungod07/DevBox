@@ -11,19 +11,24 @@ Portable, self-contained **Development** and **Security** toolkits hosted entire
 
 ## Quick Start (On Any New Device)
 
+Use **`curl`** (built into macOS and almost every Linux distro) or **`wget`**:
+
 ```bash
 # Everything (1. Development + 2. Security core)
-wget -qO- thesungod07.github.io/DevBox/all | bash
+curl -fsSL thesungod07.github.io/DevBox/all | bash
 
 # 1. Development only
-wget -qO- thesungod07.github.io/DevBox/dev | bash
+curl -fsSL thesungod07.github.io/DevBox/dev | bash
 
 # 2. Security core only
-wget -qO- thesungod07.github.io/DevBox/sec | bash
+curl -fsSL thesungod07.github.io/DevBox/sec | bash
 
 # Interactive menu or custom flags
-wget -qO- thesungod07.github.io/DevBox/i | bash
-wget -qO- thesungod07.github.io/DevBox/i | bash -s -- --dev-cli --dev-nvim-config --sec-go
+curl -fsSL thesungod07.github.io/DevBox/i | bash
+curl -fsSL thesungod07.github.io/DevBox/i | bash -s -- --dev-cli --dev-nvim-config --sec-go
+
+# Same commands work with wget:
+#   wget -qO- thesungod07.github.io/DevBox/all | bash
 
 # Activate in your current shell (dotfiles untouched)
 source "$HOME/.local/devbox/env.sh"

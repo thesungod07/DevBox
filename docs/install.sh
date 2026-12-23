@@ -108,9 +108,6 @@ detect_platform() {
     arm64|aarch64) arch="arm64" ;;
     *) die "Unsupported architecture: $arch (supported: x86_64, arm64)" ;;
   esac
-  if [ "$os" = "linux" ] && [ "$arch" != "x86_64" ]; then
-    die "Linux bundles currently target linux-x86_64 (detected: ${os}-${arch})"
-  fi
   printf "%s-%s" "$os" "$arch"
 }
 
@@ -147,9 +144,11 @@ compute_sha256() {
 
 add_bundle() {
   local b="$1" existing
-  for existing in "${SELECTED_BUNDLES[@]:-}"; do
-    [ "$existing" = "$b" ] && return 0
-  done
+  if [ "${#SELECTED_BUNDLES[@]}" -gt 0 ]; then
+    for existing in "${SELECTED_BUNDLES[@]}"; do
+      [ "$existing" = "$b" ] && return 0
+    done
+  fi
   SELECTED_BUNDLES+=("$b")
 }
 
@@ -461,7 +460,11 @@ for bundle_id in "${SELECTED_BUNDLES[@]}"; do
         [ -n "$DEVBOX_REPO" ] || die "Could not determine GitHub repo. Pass --repo OWNER/REPO or --pages-url URL."
         url="https://github.com/${DEVBOX_REPO}/releases/download/${DEVBOX_RELEASE_TAG}/${fname}"
       fi
-      download "$url" "$archive" || die "Failed to download $url"
+      if ! download "$url" "$archive"; then
+        err "Failed to download $url"
+        err "Hint: Make sure GitHub Release '${DEVBOX_RELEASE_TAG}' is published (GitHub Actions -> 'Build & Publish devbox Releases')."
+        exit 1
+      fi
     fi
   fi
 

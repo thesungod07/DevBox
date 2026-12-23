@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 
-TARGETS = ("linux-x86_64", "darwin-arm64", "darwin-x86_64")
+TARGETS = ("linux-x86_64", "linux-arm64", "darwin-arm64", "darwin-x86_64")
 
 
 @dataclass(frozen=True)
@@ -74,6 +74,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="neovim/neovim",
         asset_patterns={
             "linux-x86_64": r"^nvim-linux-x86_64\.tar\.gz$",
+            "linux-arm64": r"^nvim-linux-arm64\.tar\.gz$",
             "darwin-arm64": r"^nvim-macos-arm64\.tar\.gz$",
             "darwin-x86_64": r"^nvim-macos-x86_64\.tar\.gz$",
         },
@@ -98,6 +99,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="cli/cli",
         asset_patterns={
             "linux-x86_64": r"^gh_.*_linux_amd64\.tar\.gz$",
+            "linux-arm64": r"^gh_.*_linux_arm64\.tar\.gz$",
             "darwin-arm64": r"^gh_.*_macOS_arm64\.zip$",
             "darwin-x86_64": r"^gh_.*_macOS_amd64\.zip$",
         },
@@ -110,6 +112,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="jesseduffield/lazygit",
         asset_patterns={
             "linux-x86_64": r"^lazygit_.*_linux_x86_64\.tar\.gz$",
+            "linux-arm64": r"^lazygit_.*_linux_arm64\.tar\.gz$",
             "darwin-arm64": r"^lazygit_.*_darwin_arm64\.tar\.gz$",
             "darwin-x86_64": r"^lazygit_.*_darwin_x86_64\.tar\.gz$",
         },
@@ -122,6 +125,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="BurntSushi/ripgrep",
         asset_patterns={
             "linux-x86_64": r"^ripgrep-.*-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^ripgrep-.*-aarch64-unknown-linux-gnu\.tar\.gz$",
             "darwin-arm64": r"^ripgrep-.*-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^ripgrep-.*-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -134,6 +138,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="sharkdp/fd",
         asset_patterns={
             "linux-x86_64": r"^fd-.*-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^fd-.*-aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^fd-.*-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^fd-.*-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -146,6 +151,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="junegunn/fzf",
         asset_patterns={
             "linux-x86_64": r"^fzf-.*-linux_amd64\.tar\.gz$",
+            "linux-arm64": r"^fzf-.*-linux_arm64\.tar\.gz$",
             "darwin-arm64": r"^fzf-.*-darwin_arm64\.tar\.gz$",
             "darwin-x86_64": r"^fzf-.*-darwin_amd64\.tar\.gz$",
         },
@@ -158,6 +164,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="ajeetdsouza/zoxide",
         asset_patterns={
             "linux-x86_64": r"^zoxide-.*-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^zoxide-.*-aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^zoxide-.*-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^zoxide-.*-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -170,6 +177,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="sharkdp/bat",
         asset_patterns={
             "linux-x86_64": r"^bat-.*-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^bat-.*-aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^bat-.*-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^bat-.*-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -193,6 +201,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="lsd-rs/lsd",
         asset_patterns={
             "linux-x86_64": r"^lsd-.*-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^lsd-.*-aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^lsd-.*-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^lsd-.*-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -205,6 +214,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="jqlang/jq",
         asset_patterns={
             "linux-x86_64": r"^jq-linux-amd64$",
+            "linux-arm64": r"^jq-linux-arm64$",
             "darwin-arm64": r"^jq-macos-arm64$",
             "darwin-x86_64": r"^jq-macos-amd64$",
         },
@@ -217,6 +227,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="mikefarah/yq",
         asset_patterns={
             "linux-x86_64": r"^yq_linux_amd64$",
+            "linux-arm64": r"^yq_linux_arm64$",
             "darwin-arm64": r"^yq_darwin_arm64$",
             "darwin-x86_64": r"^yq_darwin_amd64$",
         },
@@ -229,6 +240,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="jgm/pandoc",
         asset_patterns={
             "linux-x86_64": r"^pandoc-.*-linux-amd64\.tar\.gz$",
+            "linux-arm64": r"^pandoc-.*-linux-arm64\.tar\.gz$",
             "darwin-arm64": r"^pandoc-.*-arm64-macOS\.zip$",
             "darwin-x86_64": r"^pandoc-.*-x86_64-macOS\.zip$",
         },
@@ -241,6 +253,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="ClementTsang/bottom",
         asset_patterns={
             "linux-x86_64": r"^bottom_x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^bottom_aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^bottom_aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^bottom_x86_64-apple-darwin\.tar\.gz$",
         },
@@ -263,6 +276,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="muesli/duf",
         asset_patterns={
             "linux-x86_64": r"^duf_.*_linux_x86_64\.tar\.gz$",
+            "linux-arm64": r"^duf_.*_linux_arm64\.tar\.gz$",
             "darwin-arm64": r"^duf_.*_darwin_arm64\.tar\.gz$",
             "darwin-x86_64": r"^duf_.*_darwin_x86_64\.tar\.gz$",
         },
@@ -275,6 +289,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="ekzhang/bore",
         asset_patterns={
             "linux-x86_64": r"^bore-.*-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^bore-.*-aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^bore-.*-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^bore-.*-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -287,6 +302,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="charmbracelet/gum",
         asset_patterns={
             "linux-x86_64": r"^gum_.*_Linux_x86_64\.tar\.gz$",
+            "linux-arm64": r"^gum_.*_Linux_arm64\.tar\.gz$",
             "darwin-arm64": r"^gum_.*_Darwin_arm64\.tar\.gz$",
             "darwin-x86_64": r"^gum_.*_Darwin_x86_64\.tar\.gz$",
         },
@@ -299,6 +315,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="fastfetch-cli/fastfetch",
         asset_patterns={
             "linux-x86_64": r"^fastfetch-linux-amd64\.tar\.gz$",
+            "linux-arm64": r"^fastfetch-linux-aarch64\.tar\.gz$",
             "darwin-arm64": r"^fastfetch-macos-universal\.tar\.gz$",
             "darwin-x86_64": r"^fastfetch-macos-universal\.tar\.gz$",
         },
@@ -311,6 +328,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         repo="ip7z/7zip",
         asset_patterns={
             "linux-x86_64": r"^7z.*-linux-x64\.tar\.xz$",
+            "linux-arm64": r"^7z.*-linux-arm64\.tar\.xz$",
             "darwin-arm64": r"^7z.*-mac\.tar\.xz$",
             "darwin-x86_64": r"^7z.*-mac\.tar\.xz$",
         },
@@ -333,6 +351,7 @@ DEV_CLI_TOOLS: List[ToolSpec] = [
         source_type="url",
         urls={
             "linux-x86_64": "https://download.docker.com/linux/static/stable/x86_64/docker-27.5.1.tgz",
+            "linux-arm64": "https://download.docker.com/linux/static/stable/aarch64/docker-27.5.1.tgz",
             "darwin-arm64": "https://download.docker.com/mac/static/stable/aarch64/docker-27.5.1.tgz",
             "darwin-x86_64": "https://download.docker.com/mac/static/stable/x86_64/docker-27.5.1.tgz",
         },
@@ -349,6 +368,7 @@ DEV_PYTHON_TOOLS: List[ToolSpec] = [
         repo="astral-sh/uv",
         asset_patterns={
             "linux-x86_64": r"^uv-x86_64-unknown-linux-musl\.tar\.gz$",
+            "linux-arm64": r"^uv-aarch64-unknown-linux-musl\.tar\.gz$",
             "darwin-arm64": r"^uv-aarch64-apple-darwin\.tar\.gz$",
             "darwin-x86_64": r"^uv-x86_64-apple-darwin\.tar\.gz$",
         },
@@ -361,6 +381,7 @@ DEV_PYTHON_TOOLS: List[ToolSpec] = [
         repo="astral-sh/python-build-standalone",
         asset_patterns={
             "linux-x86_64": r"^cpython-3\.13\.\d+\+\d+-x86_64-unknown-linux-gnu-install_only_stripped\.tar\.gz$",
+            "linux-arm64": r"^cpython-3\.13\.\d+\+\d+-aarch64-unknown-linux-gnu-install_only_stripped\.tar\.gz$",
             "darwin-arm64": r"^cpython-3\.13\.\d+\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz$",
             "darwin-x86_64": r"^cpython-3\.13\.\d+\+\d+-x86_64-apple-darwin-install_only_stripped\.tar\.gz$",
         },
@@ -390,6 +411,7 @@ DEV_RUST_TOOLS: List[ToolSpec] = [
         source_type="url",
         urls={
             "linux-x86_64": "https://static.rust-lang.org/dist/rust-1.85.1-x86_64-unknown-linux-gnu.tar.gz",
+            "linux-arm64": "https://static.rust-lang.org/dist/rust-1.85.1-aarch64-unknown-linux-gnu.tar.gz",
             "darwin-arm64": "https://static.rust-lang.org/dist/rust-1.85.1-aarch64-apple-darwin.tar.gz",
             "darwin-x86_64": "https://static.rust-lang.org/dist/rust-1.85.1-x86_64-apple-darwin.tar.gz",
         },
@@ -407,6 +429,7 @@ DEV_CPP_TOOLS: List[ToolSpec] = [
         repo="Kitware/CMake",
         asset_patterns={
             "linux-x86_64": r"^cmake-.*-linux-x86_64\.tar\.gz$",
+            "linux-arm64": r"^cmake-.*-linux-aarch64\.tar\.gz$",
             "darwin-arm64": r"^cmake-.*-macos-universal\.tar\.gz$",
             "darwin-x86_64": r"^cmake-.*-macos-universal\.tar\.gz$",
         },
@@ -422,6 +445,7 @@ DEV_CPP_TOOLS: List[ToolSpec] = [
         repo="ninja-build/ninja",
         asset_patterns={
             "linux-x86_64": r"^ninja-linux\.zip$",
+            "linux-arm64": r"^ninja-linux-aarch64\.zip$",
             "darwin-arm64": r"^ninja-mac\.zip$",
             "darwin-x86_64": r"^ninja-mac\.zip$",
         },
@@ -440,6 +464,7 @@ DEV_CPP_TOOLS: List[ToolSpec] = [
         repo="llvm/llvm-project",
         asset_patterns={
             "linux-x86_64": r"^LLVM-.*-Linux-X64\.tar\.xz$",
+            "linux-arm64": r"^LLVM-.*-Linux-ARM64\.tar\.xz$",
             "darwin-arm64": r"^LLVM-.*-macOS-ARM64\.tar\.xz$",
             "darwin-x86_64": r"^LLVM-.*-macOS-X64\.tar\.xz$",
         },
@@ -473,6 +498,7 @@ SEC_GO_TOOLS: List[ToolSpec] = [
         source_type="url",
         urls={
             "linux-x86_64": "https://go.dev/dl/go1.24.2.linux-amd64.tar.gz",
+            "linux-arm64": "https://go.dev/dl/go1.24.2.linux-arm64.tar.gz",
             "darwin-arm64": "https://go.dev/dl/go1.24.2.darwin-arm64.tar.gz",
             "darwin-x86_64": "https://go.dev/dl/go1.24.2.darwin-amd64.tar.gz",
         },
@@ -491,6 +517,7 @@ SEC_CLI_TOOLS: List[ToolSpec] = [
         repo="OJ/gobuster",
         asset_patterns={
             "linux-x86_64": r"^gobuster_Linux_x86_64\.tar\.gz$",
+            "linux-arm64": r"^gobuster_Linux_arm64\.tar\.gz$",
             "darwin-arm64": r"^gobuster_Darwin_arm64\.tar\.gz$",
             "darwin-x86_64": r"^gobuster_Darwin_x86_64\.tar\.gz$",
         },

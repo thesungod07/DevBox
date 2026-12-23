@@ -163,8 +163,9 @@
 
       <div class="cmd-box">
         <div class="cmd-header">
-          <span class="cmd-label">Generated wget one-liner</span>
+          <span class="cmd-label">Generated one-liner (Linux &amp; macOS)</span>
           <div class="btn-row">
+            <button type="button" id="toolToggle" onclick="toggleTool()">Tool: curl</button>
             <button type="button" onclick="selectPreset('dev')">1. Dev only</button>
             <button type="button" onclick="selectPreset('sec')">2. Sec core</button>
             <button type="button" onclick="selectPreset('both')">Dev + Sec</button>
@@ -205,7 +206,14 @@
 
   <script>
     let manifestData = null;
+    let fetcher = "curl";
     const selected = new Set(["dev-cli", "dev-python", "dev-nvim-config", "sec-go", "sec-cli"]);
+
+    function toggleTool() {
+      fetcher = fetcher === "curl" ? "wget" : "curl";
+      document.getElementById("toolToggle").textContent = `Tool: ${fetcher}`;
+      updateCommand();
+    }
 
     function pagesHostPath() {
       if (window.location.protocol.startsWith("http")) {
@@ -220,20 +228,21 @@
 
     function updateCommand() {
       const host = pagesHostPath();
+      const prefix = fetcher === "curl" ? "curl -fsSL" : "wget -qO-";
       const devAll = manifestData ? manifestData.subdivisions.development.bundles : [];
       const secCore = ["sec-go", "sec-cli"];
       const sameSet = (a, b) => a.size === b.length && b.every(x => a.has(x));
 
       let cmd;
       if (sameSet(selected, devAll)) {
-        cmd = `wget -qO- ${host}/dev | bash`;
+        cmd = `${prefix} ${host}/dev | bash`;
       } else if (sameSet(selected, secCore)) {
-        cmd = `wget -qO- ${host}/sec | bash`;
+        cmd = `${prefix} ${host}/sec | bash`;
       } else if (sameSet(selected, [...devAll, ...secCore])) {
-        cmd = `wget -qO- ${host}/all | bash`;
+        cmd = `${prefix} ${host}/all | bash`;
       } else {
         const flags = [...selected].map(id => `--${id}`).join(" ");
-        cmd = `wget -qO- ${host}/i | bash -s -- ${flags || "--dev"}`;
+        cmd = `${prefix} ${host}/i | bash -s -- ${flags || "--dev"}`;
       }
       document.getElementById("cmdOutput").textContent = cmd;
     }

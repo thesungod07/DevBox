@@ -101,7 +101,7 @@ def resolve_github_asset(repo: str, pattern: str) -> Optional[Tuple[str, str, st
             release = releases[0]
         else:
             raise
-    rx = re.compile(pattern)
+    rx = re.compile(pattern, re.IGNORECASE)
     tag = release.get("tag_name", "latest")
     for asset in release.get("assets", []):
         name = asset.get("name", "")
@@ -220,6 +220,7 @@ def package_python_wheel(tool: ToolSpec, target: str, stage_dir: Path, from_loca
     cmd = [sys.executable, "-m", "pip", "download", "--dest", str(wheels_dir)]
     platform_map = {
         "linux-x86_64": ["manylinux2014_x86_64", "linux_x86_64"],
+        "linux-arm64": ["manylinux2014_aarch64", "linux_aarch64"],
         "darwin-arm64": ["macosx_11_0_arm64", "macosx_12_0_arm64", "macosx_14_0_arm64"],
         "darwin-x86_64": ["macosx_10_15_x86_64", "macosx_11_0_x86_64"],
     }

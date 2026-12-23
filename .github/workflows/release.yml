@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [linux-x86_64, darwin-arm64, darwin-x86_64]
+        target: [linux-x86_64, linux-arm64, darwin-arm64, darwin-x86_64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -110,7 +110,7 @@ jobs:
           sha_lines = []
 
           for f in sorted(dist.glob("devbox-*.tar.gz")):
-              m = re.match(r"^devbox-(.+)-(linux-x86_64|darwin-arm64|darwin-x86_64|any)\.tar\.gz$", f.name)
+              m = re.match(r"^devbox-(.+)-(linux-x86_64|linux-arm64|darwin-arm64|darwin-x86_64|any)\.tar\.gz$", f.name)
               if not m:
                   continue
               bid, target = m.group(1), m.group(2)
